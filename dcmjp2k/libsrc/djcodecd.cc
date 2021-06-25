@@ -190,18 +190,21 @@ OFCondition DJ2KDecoderBase::decode(
   OFBool done = OFFalse;
   OFBool forceSingleFragmentPerFrame = djcp->getForceSingleFragmentPerFrame();
 
+  OFBool isLossless = true;
   while (result.good() && !done)
   {
+      OFBool isFrameLossless = true;
       DCMJ2K_DEBUG("JPEG-2000 decoder processes frame " << (currentFrame+1));
       J2k_info j2k_info;
       result = decodeFrame(j2k_info, pixSeq, djcp, dataset, currentFrame, currentItem, pixeldata8, frameSize,
-          imageFrames, imageColumns, imageRows, imageSamplesPerPixel, imagePixelRepresentation, bytesPerSample);
+          imageFrames, imageColumns, imageRows, imageSamplesPerPixel, imagePixelRepresentation, bytesPerSample, isFrameLossless);
     if (result.good() && (supportedTransferSyntax() == EXS_JPEG2000LosslessOnly)) {
       if( j2k_info.qmfbid == 0 ) {
         DCMJ2K_ERROR("JPEG 2000 Lossless but lossy bit stream");
         result = EC_J2KImageDataMismatch;
       }
     }
+      isLossless = isLossless && isFrameLossless;
 
       // check if we should enforce "one fragment per frame" while
       // decompressing a multi-frame image even if stream suspension occurs
@@ -263,7 +266,8 @@ OFCondition DJ2KDecoderBase::decodeFrame(
     Uint32& currentItem,
     void * buffer,
     Uint32 bufSize,
-    OFString& decompressedColorModel) const
+    OFString& decompressedColorModel,
+    OFBool& isFrameLossless) const
 {
   OFCondition result = EC_Normal;
 
@@ -324,8 +328,13 @@ OFCondition DJ2KDecoderBase::decodeFrame(
     J2k_info j2k_info;
     // We got all the data we need from the dataset, let's start decoding
     DCMJ2K_DEBUG("Starting to decode frame " << frameNo << " with fragment " << currentItem);
+<<<<<<< HEAD
     result = decodeFrame(j2k_info, fromPixSeq, djcp, dataset, frameNo, currentItem, buffer, bufSize,
         imageFrames, imageColumns, imageRows, imageSamplesPerPixel, imagePixelRepresentation, bytesPerSample);
+=======
+    result = decodeFrame(fromPixSeq, djcp, dataset, frameNo, currentItem, buffer, bufSize,
+        imageFrames, imageColumns, imageRows, imageSamplesPerPixel, imagePixelRepresentation, bytesPerSample, isFrameLossless);
+>>>>>>> e34f31f16 (Implement isFrameLossless mechanism)
   }
 
   if (result.good())
@@ -483,7 +492,8 @@ J2k_info &j2k_info,
     Uint16 imageRows,
     Uint16 imageSamplesPerPixel,
     Uint16 imagePixelRepresentation,
-    Uint16 bytesPerSample)
+    Uint16 bytesPerSample,
+    OFBool& isFrameLossless)
 {
   DcmPixelItem *pixItem = NULL;
   Uint8 * j2kData = NULL;
@@ -656,6 +666,7 @@ opj_image_t *image = nullptr;
       // discrete wavelet transform identifier: 0 = 9-7 irreversible, 1 = 5-3 reversible 
       OPJ_UINT32 qmfbid = tccp_info->qmfbid;
       // FIXME do something with mct/qmfbid
+      isFrameLossless = qmfbid == 1;
       opj_destroy_cstr_info(&d);
 j2k_info.mct = mct;
 j2k_info.qmfbid = qmfbid;
