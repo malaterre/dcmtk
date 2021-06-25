@@ -195,7 +195,7 @@ OFCondition DJLSDecoderBase::decode(
   // Number of Frames might have changed in case the previous value was wrong
   if (result.good() && (numberOfFramesPresent || (imageFrames > 1)))
   {
-    char numBuf[20];
+    char numBuf[21];
     sprintf(numBuf, "%ld", OFstatic_cast(long, imageFrames));
     result = ((DcmItem *)dataset)->putAndInsertString(DCM_NumberOfFrames, numBuf);
   }

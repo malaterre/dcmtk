@@ -10,7 +10,7 @@ project(DCMTK)
 
 # Modules to be built
 set(DCMTK_MODULES ofstd oflog oficonv dcmdata dcmimgle
-  dcmimage dcmjpeg dcmjpls dcmtls dcmnet dcmsr
+  dcmimage dcmjpeg dcmjpls dcmjp2k dcmtls dcmnet dcmsr
   dcmsign dcmwlm dcmqrdb dcmpstat dcmrt dcmiod dcmfg
   dcmseg dcmtract dcmpmap dcmect
   CACHE STRING "List of modules that should be built.")
