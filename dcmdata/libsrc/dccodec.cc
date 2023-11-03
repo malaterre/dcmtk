@@ -486,8 +486,7 @@ OFCondition DcmCodecList::decodeFrame(
   Uint32& startFragment,
   void *buffer,
   Uint32 bufSize,
-  OFString& decompressedColorModel,
-  OFBool& isFrameLossless)
+  OFString& decompressedColorModel)
 {
 #ifdef WITH_THREADS
   if (! codecLock.initialized()) return EC_IllegalCall; // should never happen
@@ -508,7 +507,7 @@ OFCondition DcmCodecList::decodeFrame(
       if ((*first)->codec->canChangeCoding(fromXfer, EXS_LittleEndianExplicit))
       {
         result = (*first)->codec->decodeFrame(fromParam, fromPixSeq, (*first)->codecParameter,
-                 dataset, frameNo, startFragment, buffer, bufSize, decompressedColorModel, isFrameLossless);
+                 dataset, frameNo, startFragment, buffer, bufSize, decompressedColorModel);
         first = last;
       } else ++first;
     }

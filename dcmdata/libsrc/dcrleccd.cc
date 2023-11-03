@@ -447,11 +447,9 @@ OFCondition DcmRLECodecDecoder::decodeFrame(
     Uint32& startFragment,
     void *buffer,
     Uint32 bufSize,
-    OFString& decompressedColorModel,
-    OFBool& isFrameLossless) const
+    OFString& decompressedColorModel) const
 {
     OFCondition result = EC_Normal;
-    isFrameLossless = true;
 
     // assume we can cast the codec parameter to what we need
     const DcmRLECodecParameter *djcp = OFstatic_cast(const DcmRLECodecParameter *, cp);

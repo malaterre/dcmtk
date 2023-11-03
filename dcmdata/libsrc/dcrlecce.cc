@@ -84,8 +84,7 @@ OFCondition DcmRLECodecEncoder::decodeFrame(
     Uint32& /* startFragment */ ,
     void * /* buffer */ ,
     Uint32 /* bufSize */ ,
-    OFString& /* decompressedColorModel */ ,
-    OFBool& /* isFrameLossless */ ) const
+    OFString& /* decompressedColorModel */ ) const
 {
   // we are an encoder only
   return EC_IllegalCall;
